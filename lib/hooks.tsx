@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react';
 export function usePreloader() {
   const [done, setDone] = useState(false);
   useEffect(() => {
-    const t = setTimeout(() => setDone(true), 1600);
+    const t = setTimeout(() => setDone(true), 280);
     return () => clearTimeout(t);
   }, []);
   return done;

@@ -1,6 +1,5 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
 import { ArrowUp } from 'lucide-react';
 import { motion, useScroll, useSpring } from 'framer-motion';
 import { useScrollTop } from '@/lib/hooks';
@@ -9,43 +8,16 @@ import { Magnet } from '@/components/reactbits';
 export function ScrollProgressBar() {
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
-    stiffness: 180,
-    damping: 28,
+    stiffness: 220,
+    damping: 30,
     restDelta: 0.001,
   });
 
   return (
     <motion.div
       aria-hidden
-      className="fixed inset-x-0 top-0 z-[60] h-[2.5px] origin-left bg-gradient-to-r from-[#6d28d9] via-[#a78bfa] to-[#f4846c]"
+      className="fixed inset-x-0 top-0 z-[60] h-[2.5px] origin-left bg-gradient-to-r from-[#4285F4] via-[#34A853] to-[#FBBC05]"
       style={{ scaleX }}
-    />
-  );
-}
-
-export function CursorRing() {
-  const ref = useRef<HTMLDivElement>(null);
-  const [hovering, setHovering] = useState(false);
-
-  useEffect(() => {
-    const move = (e: MouseEvent) => {
-      if (ref.current) {
-        ref.current.style.transform = `translate(${e.clientX}px, ${e.clientY}px) translate(-50%, -50%)`;
-      }
-      const target = e.target as HTMLElement | null;
-      setHovering(
-        !!target?.closest('a, button, input, textarea, [role="button"]')
-      );
-    };
-    window.addEventListener('mousemove', move, { passive: true });
-    return () => window.removeEventListener('mousemove', move);
-  }, []);
-
-  return (
-    <div
-      ref={ref}
-      className={`cursor-ring ${hovering ? 'cursor-hover' : ''}`}
-      aria-hidden
     />
   );
 }

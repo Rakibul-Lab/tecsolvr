@@ -34,23 +34,24 @@ export function PosVisual() {
   return (
     <TiltedCard maxTilt={7} scaleOnHover={1.015}>
       <div className="relative h-[430px] w-full sm:h-[470px]">
-        <div className="glow-purple animate-glow absolute left-1/2 top-1/2 h-[120%] w-[120%] -translate-x-1/2 -translate-y-1/2" />
 
         {/* POS terminal */}
         <div
-          className="absolute left-0 top-10 w-[235px] sm:left-6 sm:w-[250px]"
-          style={{ transform: 'rotate(-8deg)' }}
+          className="absolute left-0 top-10 w-[238px] sm:left-4 sm:w-[255px]"
+          style={{ transform: 'rotate(-4deg)' }}
         >
           <div className="animate-float" style={{ animationDelay: '0.8s' }}>
-            <div className="overflow-hidden rounded-2xl border border-violet-700/50 bg-gradient-to-br from-[#221533] via-[#1a1028] to-[#120a1e] p-4 shadow-2xl shadow-violet-950/60">
+            <div className="overflow-hidden rounded-2xl border border-[#4285F4]/40 bg-gradient-to-br from-[#0f1636] via-[#0A0E27] to-[#070a1c] p-4 shadow-2xl shadow-slate-950/60 ring-1 ring-inset ring-white/10">
               <div className="flex items-center justify-between">
                 <FinteezyLogo light />
-                <span className="flex items-center gap-1.5 rounded-full bg-emerald-500/15 px-2 py-0.5 text-[9px] font-semibold text-emerald-400">
-                  <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" />
+                <span className="flex items-center gap-1.5 rounded-full bg-[#34A853]/15 px-2.5 py-0.5 text-[9px] font-semibold text-[#34A853]">
+                  <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#34A853]" />
                   Online
                 </span>
               </div>
-              <p className="mt-3 text-[10px] uppercase tracking-wide text-white/50">Order #1042</p>
+              <p className="mt-3 text-[10px] font-medium uppercase tracking-wider text-slate-400">
+                Order #1042
+              </p>
               <div className="mt-2 space-y-1.5">
                 {[
                   ['Latte × 2', '$9.00'],
@@ -58,26 +59,30 @@ export function PosVisual() {
                   ['Bagel', '$5.25'],
                 ].map(([item, price]) => (
                   <div key={item} className="flex justify-between text-[11px]">
-                    <span className="text-white/75">{item}</span>
+                    <span className="text-slate-300">{item}</span>
                     <span className="font-semibold text-white">{price}</span>
                   </div>
                 ))}
               </div>
-              <div className="mt-3 flex justify-between border-t border-white/10 pt-2 text-[12px] font-bold">
+              <div className="mt-3 flex justify-between border-t border-white/10 pt-2.5 text-[12px] font-bold">
                 <span className="text-white">Total</span>
-                <span className="text-[#f4846c]">$18.75</span>
+                <span className="text-[#34A853]">$18.75</span>
               </div>
               <div className="mt-3 grid grid-cols-3 gap-2">
-                {[ShoppingCart, ScanLine, Receipt].map((Icon, i) => (
+                {[
+                  { Icon: ShoppingCart, cls: 'border-[#4285F4]/35 bg-[#4285F4]/15 text-[#60a5fa]' },
+                  { Icon: ScanLine, cls: 'border-[#FBBC05]/35 bg-[#FBBC05]/15 text-[#FBBC05]' },
+                  { Icon: Receipt, cls: 'border-[#34A853]/35 bg-[#34A853]/15 text-[#34A853]' },
+                ].map(({ Icon, cls }, i) => (
                   <span
                     key={i}
-                    className="flex h-9 items-center justify-center rounded-xl bg-gradient-to-br from-violet-600 to-violet-800 text-white shadow-inner shadow-white/10"
+                    className={`flex h-9 items-center justify-center rounded-xl border ${cls}`}
                   >
                     <Icon className="h-4 w-4" />
                   </span>
                 ))}
               </div>
-              <div className="mt-3 rounded-xl bg-signature py-2 text-center text-[11px] font-semibold text-white shadow-md shadow-violet-950/50">
+              <div className="mt-3 rounded-xl bg-signature py-2.5 text-center text-[11px] font-semibold text-white shadow-md shadow-[#4285F4]/30">
                 Charge Card
               </div>
             </div>
@@ -86,26 +91,42 @@ export function PosVisual() {
 
         {/* Sales dashboard */}
         <div
-          className="absolute right-0 top-0 w-[270px] sm:right-2 sm:w-[295px]"
-          style={{ transform: 'rotate(6deg)' }}
+          className="absolute right-0 top-2 w-[275px] sm:right-2 sm:w-[300px]"
+          style={{ transform: 'rotate(3deg)' }}
         >
           <div className="animate-float">
-            <div className="rounded-2xl border border-violet-700/50 bg-[#150c24]/95 p-4 shadow-2xl shadow-violet-950/60 backdrop-blur-md">
+            <div className="rounded-2xl border border-[#4285F4]/40 bg-gradient-to-br from-[#0f1636]/95 via-[#0A0E27]/95 to-[#070a1c]/95 p-5 shadow-2xl shadow-slate-950/60 ring-1 ring-inset ring-white/10 backdrop-blur-md">
               <div className="flex items-center justify-between">
                 <p className="text-[11px] font-semibold text-white">Today&apos;s Sales</p>
-                <Cloud className="h-3.5 w-3.5 text-violet-300" />
+                <div className="flex items-center gap-1.5">
+                  <span className="rounded-full bg-[#FBBC05]/15 px-2 py-0.5 text-[9px] font-semibold text-[#FBBC05]">
+                    4.8x ROAS
+                  </span>
+                  <span className="flex items-center gap-1 rounded-full bg-[#4285F4]/15 px-2 py-0.5 text-[9px] font-semibold text-[#60a5fa]">
+                    <Cloud className="h-3 w-3" />
+                    Live
+                  </span>
+                </div>
               </div>
-              <p className="mt-2 text-2xl font-bold text-white">$4,238.90</p>
-              <p className="text-[10px] font-medium text-emerald-400">▲ 18% vs yesterday</p>
-              <svg viewBox="0 0 220 70" className="mt-2 w-full" aria-hidden>
+              <p className="mt-2 text-2xl font-bold tracking-tight tabular-nums text-white">$4,238.90</p>
+              <p className="mt-0.5 text-[10px] font-semibold text-[#34A853]">▲ 18.4% vs yesterday</p>
+              <svg viewBox="0 0 220 72" className="mt-2 w-full overflow-visible" aria-hidden>
                 <defs>
                   <linearGradient id="posGraph" x1="0" y1="0" x2="1" y2="0">
-                    <stop offset="0" stopColor="#8b5cf6" />
-                    <stop offset="1" stopColor="#f4846c" />
+                    <stop offset="0%" stopColor="#4285F4" />
+                    <stop offset="100%" stopColor="#34A853" />
+                  </linearGradient>
+                  <linearGradient id="posArea" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stopColor="#4285F4" stopOpacity="0.32" />
+                    <stop offset="100%" stopColor="#4285F4" stopOpacity="0" />
                   </linearGradient>
                 </defs>
-                <motion.polyline
-                  points="0,55 30,48 60,52 90,30 120,36 150,18 180,26 220,10"
+                <path
+                  d="M0,56 C25,52 45,42 70,46 C95,50 115,28 145,30 C175,32 195,14 220,10 L220,72 L0,72 Z"
+                  fill="url(#posArea)"
+                />
+                <motion.path
+                  d="M0,56 C25,52 45,42 70,46 C95,50 115,28 145,30 C175,32 195,14 220,10"
                   fill="none"
                   stroke="url(#posGraph)"
                   strokeWidth="2.5"
@@ -113,22 +134,24 @@ export function PosVisual() {
                   initial={{ pathLength: 0, opacity: 0.4 }}
                   whileInView={{ pathLength: 1, opacity: 1 }}
                   viewport={{ once: true }}
-                  transition={{ duration: 1.4, ease: [0.22, 1, 0.36, 1] }}
+                  transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
                 />
+                <circle cx="220" cy="10" r="3.5" fill="#34A853" />
+                <circle cx="220" cy="10" r="7" fill="#34A853" fillOpacity="0.25" />
               </svg>
               <div className="mt-3 space-y-2">
                 {[
-                  ['In-store', '68%', '68%'],
-                  ['Online', '32%', '32%'],
-                ].map(([label, pct, width]) => (
+                  ['In-store POS', '68%', '68%', 'bg-[#4285F4]'],
+                  ['Online & Ads', '32%', '32%', 'bg-[#34A853]'],
+                ].map(([label, pct, width, barClass]) => (
                   <div key={label}>
-                    <div className="flex justify-between text-[10px] text-white/60">
+                    <div className="flex justify-between text-[10px] text-slate-300">
                       <span>{label}</span>
-                      <span>{pct}</span>
+                      <span className="font-semibold text-white">{pct}</span>
                     </div>
                     <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-white/10">
                       <motion.div
-                        className="h-1.5 rounded-full bg-signature"
+                        className={`h-1.5 rounded-full ${barClass}`}
                         initial={{ width: 0 }}
                         whileInView={{ width }}
                         viewport={{ once: true }}
@@ -144,27 +167,27 @@ export function PosVisual() {
 
         {/* Floating payment notification */}
         <div
-          className="animate-float absolute bottom-6 right-4 rounded-2xl border border-violet-600/50 bg-[#1a1028]/95 px-4 py-3 shadow-xl shadow-violet-950/60 backdrop-blur-md sm:right-10"
+          className="animate-float absolute bottom-6 right-4 rounded-2xl border border-[#34A853]/35 bg-[#0A0E27]/95 px-4 py-3 shadow-xl shadow-slate-950/60 ring-1 ring-inset ring-white/10 backdrop-blur-xl sm:right-10"
           style={{ animationDelay: '1.6s' }}
         >
           <div className="flex items-center gap-2.5">
-            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-violet-600 to-[#f4846c]">
+            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#34A853] shadow-sm shadow-[#34A853]/40">
               <Check className="h-4 w-4 text-white" strokeWidth={3} />
             </span>
             <div>
               <p className="text-[11px] font-semibold text-white">Payment received</p>
-              <p className="text-[10px] text-white/60">$18.75 · Visa ···· 4560</p>
+              <p className="text-[10px] tabular-nums text-slate-300">$18.75 · Visa ···· 4560</p>
             </div>
           </div>
         </div>
 
         {/* Floating sync badge */}
         <div
-          className="animate-float absolute bottom-16 left-2 rounded-2xl border border-violet-600/50 bg-[#1a1028]/95 px-4 py-3 shadow-xl shadow-violet-950/60 backdrop-blur-md sm:left-12"
+          className="animate-float absolute bottom-16 left-2 rounded-2xl border border-[#4285F4]/35 bg-[#0A0E27]/95 px-4 py-3 shadow-xl shadow-slate-950/60 ring-1 ring-inset ring-white/10 backdrop-blur-xl sm:left-12"
           style={{ animationDelay: '2.4s' }}
         >
-          <p className="text-[10px] text-white/60">Synced across</p>
-          <p className="text-[12px] font-bold text-white">3 stores · 12 terminals</p>
+          <p className="text-[10px] text-slate-400">Synced across</p>
+          <p className="text-[12px] font-bold tabular-nums text-white">3 stores · 12 terminals</p>
         </div>
       </div>
     </TiltedCard>

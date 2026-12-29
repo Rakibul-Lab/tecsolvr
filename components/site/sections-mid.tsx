@@ -9,6 +9,11 @@ import {
   Target,
   ArrowRight,
   MousePointer2,
+  Check,
+  Code2,
+  Zap,
+  ShieldCheck,
+  Globe,
 } from 'lucide-react';
 import { motion } from 'framer-motion';
 import {
@@ -18,11 +23,49 @@ import {
   Magnet,
   ShinyText,
   SpotlightCard,
+  StarBorder,
   TiltedCard,
 } from '@/components/reactbits';
 
-const LOREM =
-  'From first click to loyal customer, our campaigns are measured at every step. We plan, launch and optimise — you watch the revenue line climb.';
+const googleAdsPlans = [
+  {
+    name: 'Starter Search',
+    price: '$200',
+    unit: 'per month + ad spend',
+    desc: 'Ideal for local businesses launching their first Google Search campaigns.',
+    features: [
+      'Up to 2 Search campaigns',
+      'Keyword research & negative lists',
+      'Conversion & call tracking setup',
+      'Monthly performance report',
+    ],
+  },
+  {
+    name: 'Growth Performance',
+    price: '$350',
+    unit: 'per month + ad spend',
+    desc: 'Full-funnel Google Search, Shopping & Remarketing built to scale ROAS.',
+    featured: true,
+    features: [
+      'Search, Shopping & Display ads',
+      'Custom high-converting landing page',
+      'A/B ad copy & bid optimisation',
+      'Live ROI dashboard + bi-weekly calls',
+    ],
+  },
+  {
+    name: 'Scale & Multi-Channel',
+    price: '$500',
+    unit: 'per month + ad spend',
+    desc: 'Dedicated growth team across Google Ads, YouTube, Meta & SEO.',
+    features: [
+      'Unlimited campaigns & PMax',
+      'Google Ads + Meta + YouTube retargeting',
+      'CRM lead sync & funnel automation',
+      'Weekly strategy & creative refresh',
+    ],
+  },
+];
 
 const steps = [
   { icon: Search, title: 'They search', text: 'Google Ads puts you at the top of results.' },
@@ -33,8 +76,7 @@ const steps = [
 
 export function MarketingSection() {
   return (
-    <section id="marketing" className="relative overflow-hidden py-24 lg:py-28">
-      <div className="glow-purple absolute -left-40 top-1/3 h-[420px] w-[420px] opacity-35" />
+    <section id="marketing" className="relative scroll-mt-24 overflow-hidden py-24 lg:py-28">
       <div className="mx-auto grid max-w-[1320px] items-center gap-16 px-5 sm:px-8 lg:grid-cols-2">
         <div>
           <AnimatedContent distance={18}>
@@ -51,11 +93,20 @@ export function MarketingSection() {
             <GradientText>Sales</GradientText>
           </h2>
           <AnimatedContent delay={0.18} distance={20}>
-            <p className="mt-5 max-w-lg text-base leading-relaxed text-slate-600 dark:text-white/75">
+            <p className="mt-5 max-w-lg text-base leading-relaxed text-slate-600 dark:text-white">
               As certified Google Ads partners we plan, launch and optimise search, shopping
               and display campaigns — then prove every dollar with live dashboards. SEO,
               email and social keep the funnel full after the click.
             </p>
+            <div className="mt-6 flex flex-wrap items-center gap-3">
+              <a
+                href="#google-ads-pricing"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#4285F4]/35 bg-[#4285F4]/10 px-4 py-2 text-xs font-semibold text-[#4285F4] transition-colors hover:bg-[#4285F4] hover:text-white"
+              >
+                Google Ads Pricing · From $200/mo
+                <ArrowRight className="h-3.5 w-3.5" />
+              </a>
+            </div>
           </AnimatedContent>
 
           <div className="relative mt-10 space-y-4">
@@ -76,7 +127,7 @@ export function MarketingSection() {
                     </span>
                     <div>
                       <p className="text-base font-semibold text-slate-900 dark:text-white">{title}</p>
-                      <p className="text-sm text-slate-600 dark:text-white/70">{text}</p>
+                      <p className="text-sm text-slate-600 dark:text-white">{text}</p>
                     </div>
                     {i < steps.length - 1 && (
                       <ArrowRight className="ml-auto hidden h-4 w-4 text-violet-500/70 dark:text-violet-400/70 sm:block" />
@@ -91,13 +142,12 @@ export function MarketingSection() {
         <AnimatedContent delay={0.16} distance={28} scale={0.96}>
           <TiltedCard maxTilt={7} scaleOnHover={1.015}>
             <div className="relative flex h-[520px] items-center justify-center">
-              <div className="glow-purple animate-glow absolute h-[90%] w-[90%]" />
 
               {/* Campaign dashboard */}
-              <div className="animate-float absolute left-0 top-14 w-[290px] -rotate-6 rounded-2xl border border-violet-700/50 bg-gradient-to-br from-[#221533] via-[#1a1028] to-[#120a1e] p-6 shadow-2xl shadow-violet-950/60">
+              <div className="animate-float absolute left-0 top-14 w-[290px] -rotate-6 rounded-2xl border border-[#4285F4]/35 bg-gradient-to-br from-[#0f1636] via-[#0A0E27] to-[#070a1c] p-6 shadow-2xl shadow-slate-950/50">
                 <div className="flex items-center justify-between">
                   <p className="text-[12px] font-semibold text-white">Ad Performance</p>
-                  <Target className="h-4 w-4 text-[#f4846c]" />
+                  <Target className="h-4 w-4 text-[#EA4335]" />
                 </div>
                 <div className="mt-4 grid grid-cols-2 gap-3">
                   {[
@@ -139,7 +189,7 @@ export function MarketingSection() {
 
               {/* Social / email card */}
               <div
-                className="animate-float relative ml-auto w-[230px] rotate-3 rounded-[28px] border border-violet-700/60 bg-[#120a1e]/95 p-5 shadow-2xl shadow-violet-950/60 backdrop-blur-md"
+                className="animate-float relative ml-auto w-[230px] rotate-3 rounded-[28px] border border-[#4285F4]/35 bg-[#0A0E27]/95 p-5 shadow-2xl shadow-slate-950/50 backdrop-blur-md"
                 style={{ animationDelay: '1.2s' }}
               >
                 <div className="mx-auto mb-4 h-1.5 w-14 rounded-full bg-white/20" />
@@ -175,6 +225,285 @@ export function MarketingSection() {
           </TiltedCard>
         </AnimatedContent>
       </div>
+
+      {/* Dedicated Google Ads Pricing */}
+      <div id="google-ads-pricing" className="mx-auto mt-20 max-w-[1320px] scroll-mt-24 px-5 sm:px-8">
+        <div className="flex flex-col items-start justify-between gap-4 border-t border-slate-200/80 pt-14 dark:border-white/10 sm:flex-row sm:items-end">
+          <div>
+            <ShinyText
+              text="GOOGLE ADS PRICING"
+              speed={4}
+              className="text-xs font-bold uppercase tracking-[0.25em]"
+            />
+            <h3 className="mt-2 text-2xl font-bold text-[#0F172A] dark:text-[#F8FAFC] sm:text-3xl">
+              Choose Your <GradientText>Google Ads</GradientText> Plan
+            </h3>
+          </div>
+          <p className="max-w-md text-sm text-slate-600 dark:text-white">
+            Transparent monthly management fees — your ad spend goes directly to Google with zero markup.
+          </p>
+        </div>
+
+        <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-3">
+          {googleAdsPlans.map((plan, i) => {
+            const inner = (
+              <div className="flex h-full flex-col p-7">
+                <div className="flex items-center justify-between gap-2">
+                  <p className="text-lg font-semibold text-[#0F172A] dark:text-[#F8FAFC]">
+                    {plan.name}
+                  </p>
+                  {plan.featured && (
+                    <span className="rounded-full bg-[#34A853]/15 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#34A853]">
+                      Most Popular
+                    </span>
+                  )}
+                </div>
+                <p className="mt-2 text-sm text-slate-600 dark:text-white">{plan.desc}</p>
+                <div className="mt-5 flex items-baseline gap-2">
+                  <span className="text-4xl font-bold text-[#4285F4]">{plan.price}</span>
+                  <span className="text-xs text-slate-500 dark:text-white">{plan.unit}</span>
+                </div>
+                <ul className="mt-6 space-y-2.5 text-sm text-slate-700 dark:text-white">
+                  {plan.features.map((feat) => (
+                    <li key={feat} className="flex items-center gap-2.5">
+                      <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#34A853]/15 text-[#34A853]">
+                        <Check className="h-3 w-3" strokeWidth={3} />
+                      </span>
+                      {feat}
+                    </li>
+                  ))}
+                </ul>
+                <div className="mt-auto pt-7">
+                  <Magnet strength={0.15} className="w-full">
+                    <a
+                      href="#contact"
+                      className={`block w-full rounded-full py-3 text-center text-sm font-semibold transition-all ${
+                        plan.featured
+                          ? 'bg-signature text-white shadow-md shadow-[#4285F4]/30 hover:scale-[1.02]'
+                          : 'border border-slate-300 text-[#0F172A] hover:border-[#4285F4] hover:text-[#4285F4] dark:border-slate-700 dark:text-[#F8FAFC] dark:hover:border-[#4285F4]'
+                      }`}
+                    >
+                      Get a Quote
+                    </a>
+                  </Magnet>
+                </div>
+              </div>
+            );
+
+            return (
+              <AnimatedContent key={plan.name} delay={i * 0.08} distance={24} className="h-full">
+                {plan.featured ? (
+                  <StarBorder className="h-full" innerClassName="bg-card text-card-foreground h-full">
+                    {inner}
+                  </StarBorder>
+                ) : (
+                  <SpotlightCard className="h-full">{inner}</SpotlightCard>
+                )}
+              </AnimatedContent>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function WebDevSection() {
+  const deliverables = [
+    'Custom UI/UX tailored to your brand',
+    'Next.js & React blazing-fast frontend',
+    'Mobile-first responsive across all screens',
+    'Technical SEO & Google Analytics wired in',
+    'E-commerce, booking & payment gateways',
+    'Cloud hosting, SSL & ongoing maintenance',
+  ];
+
+  const webPlans = [
+    {
+      name: 'Business Website',
+      price: '$499',
+      unit: 'one-time · 5–7 days',
+      desc: 'High-converting company site with custom design, SEO & contact forms.',
+    },
+    {
+      name: 'E-Commerce / SaaS',
+      price: '$1,499',
+      unit: 'one-time · 2–3 weeks',
+      desc: 'Full online store or web portal with payments, dashboard & CMS.',
+      featured: true,
+    },
+    {
+      name: 'Custom Enterprise',
+      price: '$2,900+',
+      unit: 'scoped per project',
+      desc: 'Bespoke software, API integrations & dedicated engineering support.',
+    },
+  ];
+
+  return (
+    <section id="web-development" className="relative scroll-mt-24 overflow-hidden py-24 lg:py-28">
+      <div className="mx-auto grid max-w-[1320px] items-center gap-16 px-5 sm:px-8 lg:grid-cols-2">
+        <div>
+          <AnimatedContent distance={18}>
+            <ShinyText
+              text="CUSTOM WEBSITES & SOFTWARE"
+              speed={4}
+              className="text-xs font-bold uppercase tracking-[0.25em]"
+            />
+          </AnimatedContent>
+          <h2 className="mt-4 text-3xl font-bold leading-tight text-[#0F172A] dark:text-[#F8FAFC] sm:text-4xl lg:text-[46px]">
+            <BlurText text="Custom-Made Websites" as="span" />
+            <br />
+            <BlurText text="Built To" as="span" delay={0.12} />{' '}
+            <GradientText>Convert</GradientText>
+          </h2>
+          <AnimatedContent delay={0.18} distance={20}>
+            <p className="mt-5 max-w-lg text-base leading-relaxed text-slate-600 dark:text-white">
+              No cookie-cutter templates. We design and engineer custom websites, e-commerce
+              storefronts and internal web portals that load under half a second and turn visitors
+              into paying customers.
+            </p>
+          </AnimatedContent>
+
+          <AnimatedContent delay={0.22} distance={20}>
+            <ul className="mt-7 grid grid-cols-1 gap-3 sm:grid-cols-2">
+              {deliverables.map((item) => (
+                <li key={item} className="flex items-start gap-2.5 text-sm text-slate-700 dark:text-white">
+                  <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#34A853]/15 text-[#34A853]">
+                    <Check className="h-3 w-3" strokeWidth={3} />
+                  </span>
+                  {item}
+                </li>
+              ))}
+            </ul>
+            <div className="mt-8 flex flex-wrap items-center gap-4">
+              <Magnet strength={0.2}>
+                <a
+                  href="#contact"
+                  className="inline-flex items-center gap-2 rounded-full bg-signature px-8 py-3.5 text-sm font-semibold text-white shadow-md shadow-[#4285F4]/30 transition-transform hover:scale-105"
+                >
+                  Start Your Website
+                  <ArrowRight className="h-4 w-4" />
+                </a>
+              </Magnet>
+              <a
+                href="#web-pricing"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#4285F4]/35 bg-[#4285F4]/10 px-5 py-3 text-xs font-semibold text-[#4285F4] transition-colors hover:bg-[#4285F4] hover:text-white"
+              >
+                Website Pricing · From $499
+                <ArrowRight className="h-3.5 w-3.5" />
+              </a>
+            </div>
+          </AnimatedContent>
+        </div>
+
+        <AnimatedContent delay={0.18} distance={28} scale={0.97}>
+          <TiltedCard maxTilt={6} scaleOnHover={1.015}>
+            <div className="overflow-hidden rounded-3xl border border-[#4285F4]/35 bg-gradient-to-br from-[#0f1636] via-[#0A0E27] to-[#070a1c] p-6 shadow-2xl shadow-slate-950/60 ring-1 ring-inset ring-white/10 sm:p-8">
+              <div className="flex items-center justify-between border-b border-white/10 pb-4">
+                <div className="flex items-center gap-2">
+                  <span className="h-2.5 w-2.5 rounded-full bg-[#EA4335]" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-[#FBBC05]" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-[#34A853]" />
+                </div>
+                <span className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[11px] font-medium text-slate-300">
+                  tecsolvr-build.app
+                </span>
+                <Code2 className="h-4 w-4 text-[#4285F4]" />
+              </div>
+
+              <div className="mt-6 grid grid-cols-3 gap-3">
+                {[
+                  { label: 'Performance', value: '99/100', color: 'text-[#34A853]' },
+                  { label: 'Load Speed', value: '0.4s', color: 'text-[#4285F4]' },
+                  { label: 'SEO Score', value: '100%', color: 'text-[#FBBC05]' },
+                ].map((metric) => (
+                  <div
+                    key={metric.label}
+                    className="rounded-2xl border border-white/10 bg-white/[0.04] p-3.5 text-center"
+                  >
+                    <p className={`text-xl font-bold tabular-nums sm:text-2xl ${metric.color}`}>
+                      {metric.value}
+                    </p>
+                    <p className="mt-1 text-[11px] text-slate-400">{metric.label}</p>
+                  </div>
+                ))}
+              </div>
+
+              <div className="mt-5 space-y-3 rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+                {[
+                  { icon: Globe, title: 'Custom Frontend & CMS', tag: 'Next.js 14', badge: 'bg-[#4285F4]/15 text-[#60a5fa]' },
+                  { icon: Zap, title: 'Edge Caching & CDN', tag: 'Global', badge: 'bg-[#FBBC05]/15 text-[#FBBC05]' },
+                  { icon: ShieldCheck, title: 'SSL, Auth & Backups', tag: 'Secured', badge: 'bg-[#34A853]/15 text-[#34A853]' },
+                ].map(({ icon: Icon, title, tag, badge }) => (
+                  <div key={title} className="flex items-center justify-between gap-3">
+                    <div className="flex items-center gap-3">
+                      <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-white/10 text-white">
+                        <Icon className="h-4 w-4" />
+                      </span>
+                      <span className="text-xs font-medium text-slate-200">{title}</span>
+                    </div>
+                    <span className={`rounded-full px-2.5 py-0.5 text-[10px] font-semibold ${badge}`}>
+                      {tag}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </TiltedCard>
+        </AnimatedContent>
+      </div>
+
+      {/* Custom Website Pricing */}
+      <div id="web-pricing" className="mx-auto mt-16 max-w-[1320px] scroll-mt-24 px-5 sm:px-8">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+          {webPlans.map((plan, i) => {
+            const inner = (
+              <div className="flex h-full flex-col p-6">
+                <div className="flex items-center justify-between gap-2">
+                  <p className="text-base font-semibold text-[#0F172A] dark:text-[#F8FAFC]">
+                    {plan.name}
+                  </p>
+                  {plan.featured && (
+                    <span className="rounded-full bg-[#4285F4]/15 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#4285F4]">
+                      Popular
+                    </span>
+                  )}
+                </div>
+                <p className="mt-2 text-sm text-slate-600 dark:text-white">{plan.desc}</p>
+                <div className="mt-4 flex items-baseline gap-2">
+                  <span className="text-3xl font-bold tabular-nums text-[#4285F4]">{plan.price}</span>
+                  <span className="text-xs text-slate-500 dark:text-white">{plan.unit}</span>
+                </div>
+                <div className="mt-5">
+                  <a
+                    href="#contact"
+                    className={`block w-full rounded-full py-2.5 text-center text-xs font-semibold transition-all ${
+                      plan.featured
+                        ? 'bg-signature text-white shadow-md shadow-[#4285F4]/25 hover:scale-[1.02]'
+                        : 'border border-slate-300 text-[#0F172A] hover:border-[#4285F4] hover:text-[#4285F4] dark:border-slate-700 dark:text-[#F8FAFC] dark:hover:border-[#4285F4]'
+                    }`}
+                  >
+                    Request Quote
+                  </a>
+                </div>
+              </div>
+            );
+
+            return (
+              <AnimatedContent key={plan.name} delay={i * 0.08} distance={20} className="h-full">
+                {plan.featured ? (
+                  <StarBorder className="h-full" innerClassName="bg-card text-card-foreground h-full">
+                    {inner}
+                  </StarBorder>
+                ) : (
+                  <SpotlightCard className="h-full">{inner}</SpotlightCard>
+                )}
+              </AnimatedContent>
+            );
+          })}
+        </div>
+      </div>
     </section>
   );
 }
@@ -198,7 +527,10 @@ export function ProcessBanner() {
             <GradientText>In-Store Sales</GradientText>
           </h2>
           <AnimatedContent delay={0.2} distance={18}>
-            <p className="mt-5 max-w-lg text-base leading-relaxed text-slate-600 dark:text-white/75">{LOREM}</p>
+            <p className="mt-5 max-w-lg text-base leading-relaxed text-slate-600 dark:text-white">
+              From first click to loyal customer, our campaigns are measured at every step. We plan,
+              launch and optimise — you watch the revenue line climb.
+            </p>
             <div className="mt-8">
               <Magnet strength={0.2}>
                 <a
@@ -229,7 +561,7 @@ export function ProcessBanner() {
               <SpotlightCard className="h-full p-6">
                 <p className="text-signature text-3xl font-bold">{s.n}</p>
                 <p className="mt-2.5 text-base font-semibold text-slate-900 dark:text-white">{s.t}</p>
-                <p className="mt-1.5 text-sm leading-relaxed text-slate-600 dark:text-white/65">{s.d}</p>
+                <p className="mt-1.5 text-sm leading-relaxed text-slate-600 dark:text-white">{s.d}</p>
               </SpotlightCard>
             </AnimatedContent>
           ))}

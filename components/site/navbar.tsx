@@ -17,7 +17,7 @@ const links = [
 
 const solutionItems = [
   { label: 'Google Ads Management', desc: 'Certified search & shopping ROI', href: '#marketing' },
-  { label: 'Custom Software', desc: 'Bespoke web apps & portals', href: '#services' },
+  { label: 'Custom Software', desc: 'Bespoke websites, apps & portals', href: '#web-development' },
   { label: 'SolvrPOS', desc: 'In-house retail point-of-sale', href: '#solutions' },
   { label: 'ERP Suite', desc: 'Inventory, HR, payroll & finance', href: '#solutions' },
 ];
@@ -80,7 +80,7 @@ export function Navbar() {
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
         scrolled
-          ? 'border-b border-violet-200/70 bg-white/85 shadow-lg shadow-violet-950/5 backdrop-blur-xl dark:border-violet-800/35 dark:bg-[#060212]/85 dark:shadow-xl dark:shadow-violet-950/30'
+          ? 'border-b border-slate-200/80 bg-[#F8FAFC]/85 shadow-lg shadow-slate-900/5 backdrop-blur-xl dark:border-white/10 dark:bg-[#0A0E27]/85 dark:shadow-xl dark:shadow-black/40'
           : 'bg-transparent'
       }`}
     >
@@ -99,8 +99,8 @@ export function Navbar() {
                 href={l.href}
                 className={`group relative flex items-center gap-1 py-2 text-sm font-medium transition-colors ${
                   l.active
-                    ? 'text-violet-700 dark:text-violet-300'
-                    : 'text-slate-700 hover:text-violet-700 dark:text-white/85 dark:hover:text-white'
+                    ? 'text-[#4285F4]'
+                    : 'text-foreground/85 hover:text-[#4285F4]'
                 }`}
               >
                 {l.label}
@@ -111,7 +111,7 @@ export function Navbar() {
                     }`}
                   />
                 )}
-                <span className="absolute inset-x-0 bottom-0 h-[1.5px] origin-left scale-x-0 bg-gradient-to-r from-violet-500 to-[#f4846c] transition-transform duration-300 group-hover:scale-x-100" />
+                <span className="absolute inset-x-0 bottom-0 h-[1.5px] origin-left scale-x-0 bg-gradient-to-r from-[#4285F4] to-[#34A853] transition-transform duration-300 group-hover:scale-x-100" />
               </a>
 
               {l.dropdown && (
@@ -124,7 +124,7 @@ export function Navbar() {
                       transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
                       className="absolute left-1/2 top-full w-64 -translate-x-1/2 pt-2"
                     >
-                      <ul className="rounded-2xl border border-violet-200 bg-white/95 p-2 shadow-2xl shadow-violet-950/10 backdrop-blur-xl dark:border-violet-700/40 dark:bg-[#0b061a]/95 dark:shadow-violet-950/60">
+                      <ul className="rounded-2xl border border-slate-200/90 bg-popover p-2 text-popover-foreground shadow-2xl shadow-slate-950/10 backdrop-blur-xl dark:border-white/10 dark:shadow-black/50">
                         {solutionItems.map((item) => (
                           <li key={item.label}>
                             <a
@@ -135,7 +135,7 @@ export function Navbar() {
                               <p className="text-[13px] font-semibold text-slate-900 dark:text-white">
                                 {item.label}
                               </p>
-                              <p className="text-[11px] text-slate-500 dark:text-white/55">
+                              <p className="text-[11px] text-slate-500 dark:text-white">
                                 {item.desc}
                               </p>
                             </a>
@@ -182,7 +182,7 @@ export function Navbar() {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-            className="overflow-hidden border-t border-violet-200/70 bg-white/95 backdrop-blur-xl dark:border-violet-900/40 dark:bg-[#060212]/95 lg:hidden"
+            className="overflow-hidden border-t border-slate-200/80 bg-background/95 text-foreground backdrop-blur-xl dark:border-white/10 lg:hidden"
           >
             <ul className="flex flex-col gap-3 px-6 py-6">
               {links.map((l) => (
@@ -193,7 +193,7 @@ export function Navbar() {
                     className={`block py-1 text-sm font-medium ${
                       l.active
                         ? 'text-violet-700 dark:text-violet-300'
-                        : 'text-slate-700 dark:text-white/80'
+                        : 'text-slate-700 dark:text-white'
                     }`}
                   >
                     {l.label}

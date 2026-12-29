@@ -26,15 +26,15 @@ export function BlurText({
   text,
   className,
   delay = 0,
-  stepDelay = 0.06,
+  stepDelay = 0.04,
   animateBy = 'words',
   direction = 'bottom',
   as = 'p',
 }: BlurTextProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, amount: 0.25 });
+  const inView = useInView(ref, { once: true, amount: 0.15 });
   const elements = animateBy === 'words' ? text.split(' ') : text.split('');
-  const yOffset = direction === 'top' ? -18 : 18;
+  const yOffset = direction === 'top' ? -14 : 14;
   const MotionTag = motion[as];
 
   return (
@@ -47,15 +47,15 @@ export function BlurText({
       {elements.map((segment, i) => (
         <motion.span
           key={`${segment}-${i}`}
-          className="inline-block will-change-[transform,filter,opacity]"
+          className="inline-block will-change-transform"
           variants={{
-            hidden: { opacity: 0, filter: 'blur(10px)', y: yOffset },
+            hidden: { opacity: 0, filter: 'blur(5px)', y: yOffset },
             visible: {
               opacity: 1,
               filter: 'blur(0px)',
               y: 0,
               transition: {
-                duration: 0.55,
+                duration: 0.4,
                 delay: delay + i * stepDelay,
                 ease: [0.22, 1, 0.36, 1],
               },
@@ -170,7 +170,7 @@ interface GradientTextProps {
 export function GradientText({
   children,
   className,
-  colors = ['#8b5cf6', '#c084fc', '#f4846c', '#a78bfa', '#8b5cf6'],
+  colors = ['#4285F4', '#60a5fa', '#34A853', '#4285F4'],
   animationSpeed = 6,
 }: GradientTextProps) {
   return (

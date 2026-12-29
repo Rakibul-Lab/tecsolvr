@@ -1,12 +1,11 @@
 import { Navbar } from '@/components/site/navbar';
 import { Hero, StatsBar } from '@/components/site/hero';
 import { Partners, Services, PosSection } from '@/components/site/sections-top';
-import { MarketingSection, ProcessBanner } from '@/components/site/sections-mid';
+import { MarketingSection, WebDevSection, ProcessBanner } from '@/components/site/sections-mid';
 import { Testimonials, Pricing, Blog } from '@/components/site/sections-lower';
 import { Faq, Newsletter, Footer } from '@/components/site/sections-end';
 import { Preloader } from '@/components/site/preloader';
 import {
-  CursorRing,
   ScrollProgressBar,
   ScrollTopButton,
 } from '@/components/site/chrome';
@@ -15,7 +14,7 @@ import { ClickSpark } from '@/components/reactbits';
 function Divider() {
   return (
     <div className="mx-auto max-w-[1320px] px-5 sm:px-8">
-      <div className="h-px bg-gradient-to-r from-transparent via-violet-700/45 to-transparent" />
+      <div className="h-px bg-gradient-to-r from-transparent via-violet-300/60 to-transparent dark:via-violet-700/40" />
     </div>
   );
 }
@@ -26,7 +25,6 @@ export default function Home() {
       <main className="relative min-h-screen overflow-x-clip">
         <Preloader />
         <ScrollProgressBar />
-        <CursorRing />
         <Navbar />
         <Hero />
         <StatsBar />
@@ -37,6 +35,8 @@ export default function Home() {
         <PosSection />
         <ProcessBanner />
         <MarketingSection />
+        <Divider />
+        <WebDevSection />
         <Divider />
         <Testimonials />
         <Divider />

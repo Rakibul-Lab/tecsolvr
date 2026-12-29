@@ -27,7 +27,7 @@ interface SpotlightCardProps {
 export function SpotlightCard({
   children,
   className,
-  spotlightColor = 'rgba(139, 92, 246, 0.24)',
+  spotlightColor = 'rgba(66, 133, 244, 0.16)',
 }: SpotlightCardProps) {
   const ref = useRef<HTMLDivElement>(null);
   const mouseX = useMotionValue(-400);
@@ -50,7 +50,7 @@ export function SpotlightCard({
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       className={cn(
-        'relative overflow-hidden rounded-2xl border border-violet-200/80 bg-white/85 shadow-lg shadow-violet-950/5 backdrop-blur-md transition-colors duration-300 hover:border-violet-400/70 dark:border-violet-700/35 dark:bg-[#110922]/75 dark:shadow-none dark:hover:border-violet-500/60',
+        'relative overflow-hidden rounded-2xl border border-slate-200/90 bg-card/95 text-card-foreground shadow-lg shadow-slate-900/[0.04] backdrop-blur-md transition-colors duration-300 hover:border-[#4285F4]/60 dark:border-white/10 dark:shadow-none dark:hover:border-[#4285F4]/50',
         className
       )}
     >
@@ -146,7 +146,7 @@ export function StarBorder({
   children,
   className,
   innerClassName,
-  color = '#f4846c',
+  color = '#4285F4',
   speed = '5s',
 }: StarBorderProps) {
   return (
@@ -156,12 +156,12 @@ export function StarBorder({
         className="pointer-events-none absolute -inset-[100%] animate-spin-slow"
         style={{
           animationDuration: speed,
-          background: `conic-gradient(from 0deg, transparent 0deg, ${color} 45deg, #8b5cf6 95deg, transparent 150deg, transparent 360deg)`,
+          background: `conic-gradient(from 0deg, transparent 0deg, ${color} 45deg, #34A853 95deg, transparent 150deg, transparent 360deg)`,
         }}
       />
       <div
         className={cn(
-          'relative z-10 h-full w-full rounded-[calc(1rem-1.5px)] bg-white dark:bg-[#100820]',
+          'relative z-10 h-full w-full rounded-[calc(1rem-1.5px)] bg-card text-card-foreground',
           innerClassName
         )}
       >
@@ -240,14 +240,14 @@ export function AnimatedContent({
   children,
   className,
   direction = 'vertical',
-  distance = 36,
+  distance = 28,
   reverse = false,
   delay = 0,
-  duration = 0.65,
+  duration = 0.45,
   scale = 1,
 }: AnimatedContentProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, amount: 0.15 });
+  const inView = useInView(ref, { once: true, amount: 0.08 });
   const offset = reverse ? -distance : distance;
 
   const initial = {

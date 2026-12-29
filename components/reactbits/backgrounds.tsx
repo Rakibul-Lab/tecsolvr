@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import { motion } from 'framer-motion';
 import { cn } from '@/lib/utils';
 
 /* -------------------------------------------------------------------------- */
@@ -24,31 +23,12 @@ export function Aurora({ className }: AuroraProps) {
         className
       )}
     >
-      <motion.div
-        className="absolute -left-1/4 -top-1/3 h-[560px] w-[560px] rounded-full opacity-35 blur-[120px]"
+      <div
+        className="absolute inset-0 opacity-60 dark:opacity-80"
         style={{
           background:
-            'radial-gradient(circle, rgba(139,92,246,0.75) 0%, rgba(109,40,217,0.3) 50%, transparent 75%)',
+            'radial-gradient(ellipse 80% 50% at 50% 0%, rgba(124, 58, 237, 0.12), transparent 70%), radial-gradient(ellipse 60% 40% at 85% 100%, rgba(244, 132, 108, 0.08), transparent 70%)',
         }}
-        animate={{
-          x: [0, 60, -30, 0],
-          y: [0, 40, -20, 0],
-          scale: [1, 1.12, 0.96, 1],
-        }}
-        transition={{ duration: 18, repeat: Infinity, ease: 'easeInOut' }}
-      />
-      <motion.div
-        className="absolute -right-1/4 top-1/4 h-[520px] w-[520px] rounded-full opacity-25 blur-[120px]"
-        style={{
-          background:
-            'radial-gradient(circle, rgba(244,132,108,0.7) 0%, rgba(139,92,246,0.25) 55%, transparent 75%)',
-        }}
-        animate={{
-          x: [0, -55, 35, 0],
-          y: [0, -35, 30, 0],
-          scale: [1, 0.94, 1.1, 1],
-        }}
-        transition={{ duration: 22, repeat: Infinity, ease: 'easeInOut' }}
       />
     </div>
   );
@@ -84,7 +64,9 @@ export function Particles({
     if (prefersReduced) return;
 
     let rafId = 0;
+    let isVisible = true;
     const pointer = { x: -9999, y: -9999 };
+    const connectDistSq = connectDistance * connectDistance;
 
     const resize = () => {
       const parent = canvas.parentElement;
@@ -151,9 +133,11 @@ export function Particles({
 
         for (let j = i + 1; j < nodes.length; j++) {
           const m = nodes[j];
-          const dist = Math.hypot(n.x - m.x, n.y - m.y);
-          if (dist < connectDistance) {
-            const alpha = (1 - dist / connectDistance) * 0.16;
+          const dx = n.x - m.x;
+          const dy = n.y - m.y;
+          const distSq = dx * dx + dy * dy;
+          if (distSq < connectDistSq) {
+            const alpha = (1 - Math.sqrt(distSq) / connectDistance) * 0.16;
             ctx.beginPath();
             ctx.moveTo(n.x, n.y);
             ctx.lineTo(m.x, m.y);
@@ -164,13 +148,29 @@ export function Particles({
         }
       }
 
-      rafId = requestAnimationFrame(draw);
+      if (isVisible) {
+        rafId = requestAnimationFrame(draw);
+      } else {
+        rafId = 0;
+      }
     };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        isVisible = entries[0]?.isIntersecting ?? true;
+        if (isVisible && !rafId) {
+          rafId = requestAnimationFrame(draw);
+        }
+      },
+      { threshold: 0.01 }
+    );
+    observer.observe(canvas);
 
     rafId = requestAnimationFrame(draw);
 
     return () => {
       cancelAnimationFrame(rafId);
+      observer.disconnect();
       window.removeEventListener('resize', resize);
       window.removeEventListener('mousemove', onMove);
       window.removeEventListener('mouseleave', onLeave);
