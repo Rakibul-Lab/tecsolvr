@@ -56,7 +56,7 @@ function TestimonialCard({ t, offset }: { t: Testimonial; offset: boolean }) {
       } ${offset ? 'lg:ml-10' : 'lg:mr-10'}`}
     >
       <div className="relative">
-        <Quote className="absolute right-0 top-0 h-7 w-7 text-violet-400/45 dark:text-violet-400/35" />
+        <Quote className="absolute right-0 top-0 h-7 w-7 text-[#4285F4]/80 dark:text-[#60a5fa]" />
         <div className="flex items-center gap-4">
           <span
             className={`flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br ${t.color} text-sm font-bold text-white shadow-md`}
@@ -68,7 +68,7 @@ function TestimonialCard({ t, offset }: { t: Testimonial; offset: boolean }) {
           </span>
           <div>
             <p className="text-base font-semibold text-slate-900 dark:text-white">{t.name}</p>
-            <p className="text-xs text-slate-500 dark:text-white">{t.role}</p>
+            <p className="text-xs text-slate-500 dark:text-slate-400">{t.role}</p>
           </div>
         </div>
         <div className="mt-3.5 flex gap-1">
@@ -76,7 +76,7 @@ function TestimonialCard({ t, offset }: { t: Testimonial; offset: boolean }) {
             <Star key={i} className="h-4 w-4 fill-amber-400 text-amber-400" />
           ))}
         </div>
-        <p className="mt-3.5 text-sm leading-relaxed text-slate-700 dark:text-white">
+        <p className="mt-3.5 text-sm leading-relaxed text-slate-700 dark:text-slate-200">
           &ldquo;{LOREM}&rdquo;
         </p>
       </div>
@@ -103,25 +103,25 @@ export function Testimonials() {
             <GradientText>About Us</GradientText>
           </h2>
           <AnimatedContent delay={0.18} distance={18}>
-            <p className="mt-5 max-w-lg text-base leading-relaxed text-slate-600 dark:text-white">{LOREM}</p>
+            <p className="mt-5 max-w-lg text-base leading-relaxed text-slate-600 dark:text-slate-300">{LOREM}</p>
             <div className="mt-10 flex flex-wrap gap-10">
               <div>
                 <p className="text-3xl font-bold text-slate-900 dark:text-white sm:text-4xl">
                   <CountUp to={24} suffix="k+" />
                 </p>
-                <p className="mt-1 text-sm text-slate-600 dark:text-white">Hours Saved Monthly</p>
+                <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">Hours Saved Monthly</p>
               </div>
               <div>
                 <p className="text-3xl font-bold text-slate-900 dark:text-white sm:text-4xl">
                   <CountUp to={4.9} decimals={1} suffix=" /5" />
                 </p>
-                <p className="mt-1 text-sm text-slate-600 dark:text-white">Client Rating</p>
+                <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">Client Rating</p>
               </div>
               <div>
                 <p className="text-3xl font-bold text-slate-900 dark:text-white sm:text-4xl">
                   <CountUp to={120} suffix="+" />
                 </p>
-                <p className="mt-1 text-sm text-slate-600 dark:text-white">Projects Shipped</p>
+                <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">Projects Shipped</p>
               </div>
             </div>
           </AnimatedContent>
@@ -149,7 +149,7 @@ const plans = [
     id: 'pricing-pos',
     icon: ShoppingCart,
     name: 'POS Starter',
-    price: '$49',
+    price: '$100',
     unit: 'per terminal / month',
     desc: 'One terminal, cloud reports and menu/inventory setup included.',
   },
@@ -157,7 +157,7 @@ const plans = [
     id: 'pricing-erp',
     icon: Boxes,
     name: 'ERP Suite',
-    price: '$199',
+    price: '$250',
     unit: 'per month, all modules',
     desc: 'Accounting, HR, payroll and supply chain on top of SolvrPOS.',
   },
@@ -165,7 +165,7 @@ const plans = [
     id: 'pricing-ads',
     icon: Target,
     name: 'Google Ads Growth',
-    price: '$649',
+    price: '$350',
     unit: 'per month + ad spend',
     desc: 'Certified ad management, landing pages and monthly optimisation.',
     featured: true,
@@ -174,7 +174,7 @@ const plans = [
     id: 'pricing-software',
     icon: Code2,
     name: 'Custom Software',
-    price: '$2,900',
+    price: '$3,000',
     unit: 'from, per project',
     desc: 'Bespoke web apps and integrations, scoped and built by our engineers.',
   },
@@ -197,7 +197,7 @@ export function Pricing() {
             <GradientText>Pricing Plans</GradientText>
           </h2>
           <AnimatedContent delay={0.18} distance={18}>
-            <p className="mt-5 text-base leading-relaxed text-slate-600 dark:text-white">{LOREM}</p>
+            <p className="mt-5 text-base leading-relaxed text-slate-600 dark:text-slate-300">{LOREM}</p>
           </AnimatedContent>
         </div>
 
@@ -220,7 +220,7 @@ export function Pricing() {
                   <Icon className={`h-6 w-6 ${featured ? 'text-white' : ''}`} />
                 </span>
                 <p className="mt-5 text-base font-semibold text-[#0F172A] dark:text-[#F8FAFC]">{name}</p>
-                <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-white">{desc}</p>
+                <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">{desc}</p>
                 <p
                   className={`mt-5 text-4xl font-bold ${
                     featured ? 'text-[#0F172A] dark:text-[#F8FAFC]' : 'text-signature'
@@ -228,7 +228,7 @@ export function Pricing() {
                 >
                   {price}
                 </p>
-                <p className="mt-1 text-xs text-slate-500 dark:text-white">{unit}</p>
+                <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">{unit}</p>
                 <div className="mt-auto pt-6">
                   <Magnet strength={0.16} className="w-full">
                     <a
@@ -297,12 +297,12 @@ export function Blog() {
             className="text-xs font-bold uppercase tracking-[0.25em]"
           />
         </AnimatedContent>
-        <h2 className="mt-3 text-3xl font-bold text-slate-900 dark:text-white sm:text-4xl lg:text-[48px]">
+        <h2 className="mt-3 text-3xl font-bold leading-[1.2] text-slate-900 dark:text-white sm:text-4xl lg:text-[48px]">
           <BlurText text="Latest" as="span" />{' '}
           <GradientText>News &amp; Insights</GradientText>
         </h2>
         <AnimatedContent delay={0.18} distance={18}>
-          <p className="mx-auto mt-4 max-w-xl text-base text-slate-600 dark:text-white">{LOREM}</p>
+          <p className="mx-auto mt-4 max-w-xl text-base text-slate-600 dark:text-slate-300">{LOREM}</p>
         </AnimatedContent>
       </div>
 
@@ -335,7 +335,7 @@ export function Blog() {
                 <h3 className="mt-5 text-lg font-semibold leading-snug text-slate-900 dark:text-white">
                   {p.title}
                 </h3>
-                <p className="mt-2.5 line-clamp-3 text-sm leading-relaxed text-slate-600 dark:text-white">
+                <p className="mt-2.5 line-clamp-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
                   {LOREM}
                 </p>
                 <a

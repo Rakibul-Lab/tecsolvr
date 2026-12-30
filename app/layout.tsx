@@ -25,6 +25,7 @@ export default function RootLayout({
         <ThemeProvider
           attribute="class"
           defaultTheme="light"
+          storageKey="tecsolvr-theme"
           enableSystem={false}
           disableTransitionOnChange
         >

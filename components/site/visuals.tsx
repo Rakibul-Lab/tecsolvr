@@ -33,11 +33,11 @@ export function FinteezyLogo({ light = false }: { light?: boolean }) {
 export function PosVisual() {
   return (
     <TiltedCard maxTilt={7} scaleOnHover={1.015}>
-      <div className="relative h-[430px] w-full sm:h-[470px]">
+      <div className="relative h-[380px] w-full sm:h-[470px]">
 
         {/* POS terminal */}
         <div
-          className="absolute left-0 top-10 w-[238px] sm:left-4 sm:w-[255px]"
+          className="absolute left-0 top-8 w-[195px] sm:left-4 sm:top-10 sm:w-[255px]"
           style={{ transform: 'rotate(-4deg)' }}
         >
           <div className="animate-float" style={{ animationDelay: '0.8s' }}>
@@ -91,7 +91,7 @@ export function PosVisual() {
 
         {/* Sales dashboard */}
         <div
-          className="absolute right-0 top-2 w-[275px] sm:right-2 sm:w-[300px]"
+          className="absolute right-0 top-0 w-[215px] sm:right-2 sm:top-2 sm:w-[300px]"
           style={{ transform: 'rotate(3deg)' }}
         >
           <div className="animate-float">

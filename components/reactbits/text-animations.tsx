@@ -96,7 +96,7 @@ export function SplitText({
   return (
     <span ref={ref} className={cn('inline-flex flex-wrap', className)}>
       {text.split(' ').map((word, wi, words) => (
-        <span key={`${word}-${wi}`} className="inline-flex overflow-hidden">
+        <span key={`${word}-${wi}`} className="inline-flex overflow-hidden py-[0.12em] -my-[0.12em]">
           {word.split('').map((char, ci) => {
             const index = words.slice(0, wi).join('').length + wi + ci;
             return (
@@ -139,7 +139,7 @@ export function ShinyText({ text, className, speed = 4 }: ShinyTextProps) {
   return (
     <span
       className={cn(
-        'inline-block bg-clip-text text-transparent animate-shiny-text',
+        'inline-block bg-clip-text text-transparent animate-shiny-text pb-[0.12em] -mb-[0.12em]',
         className
       )}
       style={{
@@ -176,7 +176,7 @@ export function GradientText({
   return (
     <span
       className={cn(
-        'inline-block bg-clip-text text-transparent animate-gradient-flow',
+        'inline-block bg-clip-text text-transparent animate-gradient-flow leading-[1.25] pb-[0.22em] -mb-[0.22em]',
         className
       )}
       style={{

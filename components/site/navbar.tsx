@@ -7,24 +7,26 @@ import { useTheme } from 'next-themes';
 import { Magnet } from '@/components/reactbits';
 
 const links = [
-  { label: 'Home', href: '#home', active: true },
-  { label: 'Services', href: '#services' },
-  { label: 'Work', href: '#work' },
-  { label: 'Solutions', href: '#solutions', dropdown: true },
-  { label: 'Pricing', href: '#pricing' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'Home', href: '/#home', active: true },
+  { label: 'Services', href: '/#services' },
+  { label: 'Our Team', href: '/#team' },
+  { label: 'Work', href: '/#work' },
+  { label: 'Solutions', href: '/#solutions', dropdown: true },
+  { label: 'Pricing', href: '/#pricing' },
+  { label: 'Contact', href: '/#contact' },
 ];
 
 const solutionItems = [
-  { label: 'Google Ads Management', desc: 'Certified search & shopping ROI', href: '#marketing' },
-  { label: 'Custom Software', desc: 'Bespoke websites, apps & portals', href: '#web-development' },
-  { label: 'SolvrPOS', desc: 'In-house retail point-of-sale', href: '#solutions' },
-  { label: 'ERP Suite', desc: 'Inventory, HR, payroll & finance', href: '#solutions' },
+  { label: 'Google Ads Management', desc: 'Certified search & shopping ROI', href: '/services/google-ads' },
+  { label: 'Meta & TikTok Ads', desc: 'Facebook, Instagram & TikTok growth', href: '/services/meta-tiktok-ads' },
+  { label: 'Custom Website & SEO', desc: 'Bespoke websites, apps & SEO', href: '/services/custom-website' },
+  { label: 'SolvrPOS', desc: 'In-house retail point-of-sale', href: '/services/pos-software' },
+  { label: 'ERP Suite', desc: 'Inventory, HR, payroll & finance', href: '/services/erp-solutions' },
 ];
 
 function LogoMark() {
   return (
-    <a href="#home" className="group flex items-center gap-2.5 select-none">
+    <a href="/#home" className="group flex items-center gap-2.5 select-none">
       <svg
         width="32"
         height="32"
@@ -33,9 +35,9 @@ function LogoMark() {
         aria-hidden
         className="transition-transform duration-300 group-hover:scale-105"
       >
-        <path d="M4 4h20l-5 8H4z" fill="#4C1D95" />
-        <path d="M9 14h21l-5 8H9z" fill="#6D28D9" />
-        <path d="M7 24h17l-5 8H7z" fill="#8B5CF6" />
+        <path d="M4 4h20l-5 8H4z" fill="#1a73e8" />
+        <path d="M9 14h21l-5 8H9z" fill="#4285F4" />
+        <path d="M7 24h17l-5 8H7z" fill="#34A853" />
       </svg>
       <span className="text-xl font-bold tracking-tight text-slate-900 dark:text-white">
         Tec<span className="text-signature">Solvr</span>
@@ -57,7 +59,7 @@ function ThemeToggle() {
       type="button"
       onClick={() => setTheme(isDark ? 'light' : 'dark')}
       aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-      className="flex h-10 w-10 items-center justify-center rounded-full border border-violet-300/80 bg-white/80 text-slate-700 shadow-sm backdrop-blur-md transition-all hover:border-violet-500 hover:text-violet-700 dark:border-violet-700/60 dark:bg-violet-950/40 dark:text-violet-200 dark:hover:border-violet-400 dark:hover:text-white"
+      className="flex h-10 w-10 items-center justify-center rounded-full border border-violet-300/80 bg-white/80 text-slate-700 shadow-sm backdrop-blur-md transition-all hover:border-violet-500 hover:text-[#4285F4] dark:border-violet-700/60 dark:bg-violet-950/40 dark:text-[#60a5fa] dark:hover:border-violet-400 dark:hover:text-white"
     >
       {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
     </button>
@@ -95,24 +97,33 @@ export function Navbar() {
               onMouseEnter={() => l.dropdown && setDropdownOpen(true)}
               onMouseLeave={() => l.dropdown && setDropdownOpen(false)}
             >
-              <a
-                href={l.href}
-                className={`group relative flex items-center gap-1 py-2 text-sm font-medium transition-colors ${
-                  l.active
-                    ? 'text-[#4285F4]'
-                    : 'text-foreground/85 hover:text-[#4285F4]'
-                }`}
-              >
-                {l.label}
-                {l.dropdown && (
+              {l.dropdown ? (
+                <button
+                  type="button"
+                  onClick={() => setDropdownOpen((v) => !v)}
+                  className="group relative flex items-center gap-1 py-2 text-sm font-medium text-foreground/85 transition-colors hover:text-[#4285F4]"
+                >
+                  {l.label}
                   <ChevronDown
                     className={`h-3.5 w-3.5 transition-transform duration-200 ${
-                      dropdownOpen ? 'rotate-180 text-violet-600 dark:text-violet-300' : ''
+                      dropdownOpen ? 'rotate-180 text-[#4285F4] dark:text-[#60a5fa]' : ''
                     }`}
                   />
-                )}
-                <span className="absolute inset-x-0 bottom-0 h-[1.5px] origin-left scale-x-0 bg-gradient-to-r from-[#4285F4] to-[#34A853] transition-transform duration-300 group-hover:scale-x-100" />
-              </a>
+                  <span className="absolute inset-x-0 bottom-0 h-[1.5px] origin-left scale-x-0 bg-gradient-to-r from-[#4285F4] to-[#34A853] transition-transform duration-300 group-hover:scale-x-100" />
+                </button>
+              ) : (
+                <a
+                  href={l.href}
+                  className={`group relative flex items-center gap-1 py-2 text-sm font-medium transition-colors ${
+                    l.active
+                      ? 'text-[#4285F4]'
+                      : 'text-foreground/85 hover:text-[#4285F4]'
+                  }`}
+                >
+                  {l.label}
+                  <span className="absolute inset-x-0 bottom-0 h-[1.5px] origin-left scale-x-0 bg-gradient-to-r from-[#4285F4] to-[#34A853] transition-transform duration-300 group-hover:scale-x-100" />
+                </a>
+              )}
 
               {l.dropdown && (
                 <AnimatePresence>
@@ -130,12 +141,12 @@ export function Navbar() {
                             <a
                               href={item.href}
                               onClick={() => setDropdownOpen(false)}
-                              className="block rounded-xl px-3.5 py-2.5 transition-colors hover:bg-violet-50 dark:hover:bg-violet-900/35"
+                              className="block rounded-xl px-3.5 py-2.5 transition-colors hover:bg-[#4285F4]/10 dark:hover:bg-[#4285F4]/15"
                             >
                               <p className="text-[13px] font-semibold text-slate-900 dark:text-white">
                                 {item.label}
                               </p>
-                              <p className="text-[11px] text-slate-500 dark:text-white">
+                              <p className="text-[11px] text-slate-500 dark:text-slate-400">
                                 {item.desc}
                               </p>
                             </a>
@@ -184,30 +195,30 @@ export function Navbar() {
             transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
             className="overflow-hidden border-t border-slate-200/80 bg-background/95 text-foreground backdrop-blur-xl dark:border-white/10 lg:hidden"
           >
-            <ul className="flex flex-col gap-3 px-6 py-6">
+            <ul className="flex flex-col gap-1 px-6 py-5">
               {links.map((l) => (
                 <li key={l.label}>
                   <a
                     href={l.href}
                     onClick={() => setOpen(false)}
-                    className={`block py-1 text-sm font-medium ${
+                    className={`block rounded-xl px-3 py-2.5 text-base font-medium transition-colors hover:bg-slate-100 dark:hover:bg-white/5 ${
                       l.active
-                        ? 'text-violet-700 dark:text-violet-300'
-                        : 'text-slate-700 dark:text-white'
+                        ? 'text-[#4285F4] dark:text-[#60a5fa]'
+                        : 'text-slate-700 dark:text-slate-200'
                     }`}
                   >
                     {l.label}
                   </a>
                 </li>
               ))}
-              <li className="pt-2">
+              <li className="pt-3">
                 <a
                   href="#contact"
                   onClick={() => setOpen(false)}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-signature px-6 py-2.5 text-[13px] font-semibold text-white"
+                  className="inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-signature px-6 py-3 text-sm font-semibold text-white"
                 >
                   Get a Quote
-                  <ArrowUpRight className="h-3.5 w-3.5" />
+                  <ArrowUpRight className="h-4 w-4" />
                 </a>
               </li>
             </ul>

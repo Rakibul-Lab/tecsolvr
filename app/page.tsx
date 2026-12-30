@@ -1,7 +1,7 @@
 import { Navbar } from '@/components/site/navbar';
 import { Hero, StatsBar } from '@/components/site/hero';
-import { Partners, Services, PosSection } from '@/components/site/sections-top';
-import { MarketingSection, WebDevSection, ProcessBanner } from '@/components/site/sections-mid';
+import { Partners, Services, TeamExperts, PosSection } from '@/components/site/sections-top';
+import { MarketingSection, SocialAdsSection, WebDevSection, ProcessBanner } from '@/components/site/sections-mid';
 import { Testimonials, Pricing, Blog } from '@/components/site/sections-lower';
 import { Faq, Newsletter, Footer } from '@/components/site/sections-end';
 import { Preloader } from '@/components/site/preloader';
@@ -32,9 +32,13 @@ export default function Home() {
         <Divider />
         <Services />
         <Divider />
+        <TeamExperts />
+        <Divider />
         <PosSection />
         <ProcessBanner />
         <MarketingSection />
+        <Divider />
+        <SocialAdsSection />
         <Divider />
         <WebDevSection />
         <Divider />

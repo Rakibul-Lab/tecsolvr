@@ -28,21 +28,21 @@ const LOREM =
 
 export function Hero() {
   return (
-    <section id="home" className="relative overflow-hidden pt-32 pb-20 lg:pt-40 lg:pb-24">
+    <section id="home" className="relative overflow-hidden pt-24 pb-14 sm:pt-32 sm:pb-20 lg:pt-40 lg:pb-24">
       <div aria-hidden className="bg-tech-grid pointer-events-none absolute inset-0" />
 
       <div className="relative z-10 mx-auto grid max-w-[1320px] items-center gap-14 px-5 sm:px-8 lg:grid-cols-2">
         <div>
           <AnimatedContent distance={20} duration={0.55}>
-            <span className="inline-flex items-center gap-2.5 rounded-full border border-[#4285F4]/30 bg-[#4285F4]/10 px-4 py-2 backdrop-blur-md dark:border-[#4285F4]/40 dark:bg-[#4285F4]/15">
-              <span className="relative flex h-2 w-2">
+            <span className="inline-flex max-w-full items-center gap-2 rounded-full border border-slate-200/90 bg-white/90 px-3.5 py-1.5 shadow-sm shadow-slate-900/[0.04] backdrop-blur-md dark:border-[#4285F4]/35 dark:bg-[#0f1636]/90 dark:shadow-none">
+              <span className="relative flex h-2 w-2 shrink-0">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#34A853] opacity-75" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-[#34A853]" />
               </span>
               <ShinyText
-                text="Google Ads · Software · POS · ERP"
+                text="Google & Meta Ads · Software · Custom Website & SEO · POS · ERP"
                 speed={3.5}
-                className="text-xs font-semibold uppercase tracking-[0.18em]"
+                className="text-center text-[10px] font-semibold uppercase tracking-[0.08em] sm:whitespace-nowrap sm:text-[11px] sm:tracking-[0.12em]"
               />
             </span>
           </AnimatedContent>
@@ -55,7 +55,7 @@ export function Hero() {
           </h1>
 
           <AnimatedContent distance={22} delay={0.28}>
-            <p className="mt-6 max-w-lg text-base leading-relaxed text-slate-600 dark:text-white sm:text-[17px]">
+            <p className="mt-6 max-w-lg text-base leading-relaxed text-slate-600 dark:text-slate-300 sm:text-[17px]">
               {LOREM}
             </p>
           </AnimatedContent>
@@ -85,7 +85,7 @@ export function Hero() {
               </Magnet>
             </div>
 
-            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-medium text-slate-600 dark:text-white">
+            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-medium text-slate-600 dark:text-slate-300">
               <span className="inline-flex items-center gap-2">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#4285F4]" />
                 Certified Google Ads Partner
@@ -140,7 +140,7 @@ export function StatsBar() {
                   <p className="text-3xl font-bold tracking-tight text-[#0F172A] dark:text-[#F8FAFC] sm:text-4xl">
                     <CountUp to={target} suffix={suffix} />
                   </p>
-                  <p className="mt-1 text-sm font-medium text-slate-600 dark:text-white">
+                  <p className="mt-1 text-sm font-medium text-slate-600 dark:text-slate-300">
                     {label}
                   </p>
                 </div>

@@ -93,14 +93,18 @@ export function TiltedCard({
   const rotateY = useSpring(useTransform(x, [-0.5, 0.5], [-maxTilt, maxTilt]), springCfg);
   const scale = useSpring(1, springCfg);
 
-  const handleMove = (e: React.MouseEvent<HTMLDivElement>) => {
+  const handleMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== 'mouse') return;
     const rect = ref.current?.getBoundingClientRect();
     if (!rect) return;
     x.set((e.clientX - rect.left) / rect.width - 0.5);
     y.set((e.clientY - rect.top) / rect.height - 0.5);
   };
 
-  const handleEnter = () => scale.set(scaleOnHover);
+  const handleEnter = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== 'mouse') return;
+    scale.set(scaleOnHover);
+  };
   const handleLeave = () => {
     x.set(0);
     y.set(0);
@@ -110,9 +114,9 @@ export function TiltedCard({
   return (
     <motion.div
       ref={ref}
-      onMouseMove={handleMove}
-      onMouseEnter={handleEnter}
-      onMouseLeave={handleLeave}
+      onPointerMove={handleMove}
+      onPointerEnter={handleEnter}
+      onPointerLeave={handleLeave}
       style={{
         rotateX,
         rotateY,
@@ -191,7 +195,8 @@ export function Magnet({ children, className, strength = 0.25 }: MagnetProps) {
   const x = useSpring(rawX, { stiffness: 280, damping: 20 });
   const y = useSpring(rawY, { stiffness: 280, damping: 20 });
 
-  const handleMove = (e: React.MouseEvent<HTMLDivElement>) => {
+  const handleMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== 'mouse') return;
     const rect = ref.current?.getBoundingClientRect();
     if (!rect) return;
     const cx = rect.left + rect.width / 2;
@@ -208,8 +213,8 @@ export function Magnet({ children, className, strength = 0.25 }: MagnetProps) {
   return (
     <motion.div
       ref={ref}
-      onMouseMove={handleMove}
-      onMouseLeave={handleLeave}
+      onPointerMove={handleMove}
+      onPointerLeave={handleLeave}
       style={{ x, y }}
       className={cn('inline-block will-change-transform', className)}
     >
@@ -243,11 +248,11 @@ export function AnimatedContent({
   distance = 28,
   reverse = false,
   delay = 0,
-  duration = 0.45,
+  duration = 0.4,
   scale = 1,
 }: AnimatedContentProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, amount: 0.08 });
+  const inView = useInView(ref, { once: true, amount: 0.04 });
   const offset = reverse ? -distance : distance;
 
   const initial = {

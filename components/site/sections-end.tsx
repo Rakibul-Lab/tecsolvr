@@ -71,13 +71,13 @@ export function Faq() {
               className="text-xs font-bold uppercase tracking-[0.25em]"
             />
           </AnimatedContent>
-          <h2 className="mt-3 text-3xl font-bold leading-tight text-slate-900 dark:text-white sm:text-4xl lg:text-[46px]">
+          <h2 className="mt-3 text-3xl font-bold leading-[1.2] text-slate-900 dark:text-white sm:text-4xl lg:text-[46px]">
             <BlurText text="Frequently Asked" as="span" />
             <br />
             <GradientText>Questions</GradientText>
           </h2>
           <AnimatedContent delay={0.18} distance={18}>
-            <p className="mt-5 max-w-lg text-base leading-relaxed text-slate-600 dark:text-white">{LOREM}</p>
+            <p className="mt-5 max-w-lg text-base leading-relaxed text-slate-600 dark:text-slate-300">{LOREM}</p>
           </AnimatedContent>
 
           <div className="mt-8 space-y-3.5">
@@ -134,7 +134,7 @@ export function Faq() {
               <h3 className="mt-3 text-2xl font-bold text-slate-900 dark:text-white sm:text-3xl">
                 See SolvrPOS running on your own products.
               </h3>
-              <p className="mt-3 text-base leading-relaxed text-slate-600 dark:text-white">
+              <p className="mt-3 text-base leading-relaxed text-slate-600 dark:text-slate-300">
                 Book a 30-minute demo and we will show checkout, inventory and reporting using a
                 sample catalogue that matches your business.
               </p>
@@ -148,7 +148,7 @@ export function Faq() {
                     <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-signature">
                       <Plus className="h-3.5 w-3.5 text-white" strokeWidth={3} />
                     </span>
-                    <span className="text-sm text-slate-700 dark:text-white">{line}</span>
+                    <span className="text-sm text-slate-700 dark:text-slate-200">{line}</span>
                   </div>
                 ))}
               </div>
@@ -180,10 +180,10 @@ const QUOTE_SERVICES = [
 ] as const;
 
 const QUOTE_BUDGETS = [
-  'Under $1,000',
-  '$1,000 – $5,000',
-  '$5,000 – $15,000',
-  '$15,000+',
+  '$100 – $300',
+  '$300 – $500',
+  '$500 – $1,500',
+  '$3,000+',
   'Not sure yet',
 ] as const;
 
@@ -218,12 +218,12 @@ export function Newsletter() {
               className="text-xs font-bold uppercase tracking-[0.25em]"
             />
           </AnimatedContent>
-          <h2 className="mt-3 text-3xl font-bold leading-tight text-slate-900 dark:text-white sm:text-4xl lg:text-[46px]">
+          <h2 className="mt-3 text-3xl font-bold leading-[1.2] text-slate-900 dark:text-white sm:text-4xl lg:text-[46px]">
             <BlurText text="Let's Build Your" as="span" />{' '}
             <GradientText>Next Big Thing</GradientText>
           </h2>
           <AnimatedContent delay={0.14} distance={18}>
-            <p className="mt-4 max-w-md text-base leading-relaxed text-slate-600 dark:text-white">
+            <p className="mt-4 max-w-md text-base leading-relaxed text-slate-600 dark:text-slate-300">
               {LOREM}
             </p>
             <div className="mt-8 space-y-4">
@@ -250,7 +250,7 @@ export function Newsletter() {
                   </span>
                   <div>
                     <p className="text-sm font-semibold text-slate-900 dark:text-white">{title}</p>
-                    <p className="text-xs leading-relaxed text-slate-600 dark:text-white">
+                    <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-300">
                       {desc}
                     </p>
                   </div>
@@ -280,17 +280,17 @@ export function Newsletter() {
                   <h3 className="mt-5 text-2xl font-bold text-slate-900 dark:text-white">
                     Quote Request Received!
                   </h3>
-                  <p className="mt-2 max-w-md text-sm leading-relaxed text-slate-600 dark:text-white">
+                  <p className="mt-2 max-w-md text-sm leading-relaxed text-slate-600 dark:text-slate-300">
                     Thanks, <span className="font-semibold text-slate-900 dark:text-white">{name}</span>!
                     We&apos;ve received your inquiry and will send a tailored proposal to{' '}
-                    <span className="font-medium text-violet-600 dark:text-violet-300">{email}</span>{' '}
+                    <span className="font-medium text-[#4285F4] dark:text-[#60a5fa]">{email}</span>{' '}
                     within one business day.
                   </p>
                   <div className="mt-6 flex flex-wrap justify-center gap-2">
-                    <span className="rounded-full border border-violet-200 bg-violet-50 px-3.5 py-1 text-xs font-medium text-violet-700 dark:border-violet-700/60 dark:bg-violet-950/60 dark:text-violet-200">
+                    <span className="rounded-full border border-violet-200 bg-violet-50 px-3.5 py-1 text-xs font-medium text-[#4285F4] dark:border-violet-700/60 dark:bg-violet-950/60 dark:text-[#60a5fa]">
                       {service}
                     </span>
-                    <span className="rounded-full border border-violet-200 bg-violet-50 px-3.5 py-1 text-xs font-medium text-violet-700 dark:border-violet-700/60 dark:bg-violet-950/60 dark:text-violet-200">
+                    <span className="rounded-full border border-violet-200 bg-violet-50 px-3.5 py-1 text-xs font-medium text-[#4285F4] dark:border-violet-700/60 dark:bg-violet-950/60 dark:text-[#60a5fa]">
                       Budget: {budget}
                     </span>
                   </div>
@@ -322,7 +322,7 @@ export function Newsletter() {
                       <h3 className="text-lg font-bold text-slate-900 dark:text-white">
                         Request a Free Quote
                       </h3>
-                      <p className="text-xs text-slate-500 dark:text-white">
+                      <p className="text-xs text-slate-500 dark:text-slate-400">
                         Tell us what you need and we&apos;ll craft a custom plan.
                       </p>
                     </div>
@@ -333,7 +333,7 @@ export function Newsletter() {
                   </div>
 
                   <div>
-                    <span className="mb-2 block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-white">
+                    <span className="mb-2 block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300">
                       What are you looking for? *
                     </span>
                     <div className="flex flex-wrap gap-2">
@@ -362,12 +362,12 @@ export function Newsletter() {
                     <div>
                       <label
                         htmlFor="quote-name"
-                        className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-white"
+                        className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300"
                       >
                         Full Name *
                       </label>
                       <div className="relative">
-                        <User className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-violet-500/70 dark:text-violet-300/60" />
+                        <User className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#4285F4]/80 dark:text-[#60a5fa]" />
                         <input
                           id="quote-name"
                           type="text"
@@ -383,12 +383,12 @@ export function Newsletter() {
                     <div>
                       <label
                         htmlFor="quote-email"
-                        className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-white"
+                        className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300"
                       >
                         Work Email *
                       </label>
                       <div className="relative">
-                        <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-violet-500/70 dark:text-violet-300/60" />
+                        <Mail className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#4285F4]/80 dark:text-[#60a5fa]" />
                         <input
                           id="quote-email"
                           type="email"
@@ -406,12 +406,12 @@ export function Newsletter() {
                     <div>
                       <label
                         htmlFor="quote-phone"
-                        className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-white"
+                        className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300"
                       >
                         Phone / WhatsApp
                       </label>
                       <div className="relative">
-                        <Phone className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-violet-500/70 dark:text-violet-300/60" />
+                        <Phone className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#4285F4]/80 dark:text-[#60a5fa]" />
                         <input
                           id="quote-phone"
                           type="tel"
@@ -424,7 +424,7 @@ export function Newsletter() {
                     </div>
 
                     <div>
-                      <span className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-white">
+                      <span className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300">
                         Estimated Budget
                       </span>
                       <div className="flex flex-wrap gap-1.5">
@@ -437,7 +437,7 @@ export function Newsletter() {
                               onClick={() => setBudget(item)}
                               className={`rounded-lg px-2.5 py-2 text-[11px] font-semibold transition-all ${
                                 active
-                                  ? 'bg-violet-600 text-white shadow-sm shadow-violet-900/30 dark:bg-violet-500'
+                                  ? 'bg-[#4285F4] text-white shadow-sm shadow-[#4285F4]/30'
                                   : 'border border-slate-200/90 bg-card text-slate-600 hover:border-[#4285F4]/60 dark:border-slate-700/70 dark:text-white dark:hover:border-[#4285F4]/60'
                               }`}
                             >
@@ -452,7 +452,7 @@ export function Newsletter() {
                   <div>
                     <label
                       htmlFor="quote-details"
-                      className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-white"
+                      className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300"
                     >
                       Project Details *
                     </label>
@@ -468,8 +468,8 @@ export function Newsletter() {
                   </div>
 
                   <div className="flex flex-col items-center justify-between gap-3 pt-1 sm:flex-row">
-                    <p className="inline-flex items-center gap-1.5 text-xs text-slate-500 dark:text-white">
-                      <Lock className="h-3.5 w-3.5 text-violet-500" />
+                    <p className="inline-flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
+                      <Lock className="h-3.5 w-3.5 text-[#4285F4]" />
                       100% confidential · Free custom estimate
                     </p>
                     <Magnet strength={0.2}>
@@ -505,7 +505,7 @@ export function Footer() {
       <div className="mx-auto grid max-w-[1320px] gap-12 px-5 pb-14 sm:px-8 lg:grid-cols-3">
         <div>
           <FinteezyLogo />
-          <p className="mt-4 max-w-sm text-sm leading-relaxed text-slate-600 dark:text-white">
+          <p className="mt-4 max-w-sm text-sm leading-relaxed text-slate-600 dark:text-slate-300">
             Web development, digital marketing and our own SolvrPOS software — one team, one
             invoice, one goal: your growth.
           </p>
@@ -526,13 +526,13 @@ export function Footer() {
 
         <div>
           <h4 className="text-lg font-semibold text-slate-900 dark:text-white">Contact Us</h4>
-          <div className="mt-4 space-y-3 text-sm text-slate-600 dark:text-white">
+          <div className="mt-4 space-y-3 text-sm text-slate-600 dark:text-slate-300">
             <p className="flex items-start gap-2">
-              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-violet-600 dark:text-violet-300" />
+              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#4285F4] dark:text-[#60a5fa]" />
               Dhaka, Bangladesh
             </p>
             <p className="flex items-center gap-2">
-              <Phone className="h-4 w-4 shrink-0 text-violet-600 dark:text-violet-300" />
+              <Phone className="h-4 w-4 shrink-0 text-[#4285F4] dark:text-[#60a5fa]" />
               Need help? Call us
             </p>
             <a
@@ -542,7 +542,7 @@ export function Footer() {
               +8801785778309
             </a>
             <p className="flex items-center gap-2">
-              <Mail className="h-4 w-4 shrink-0 text-violet-600 dark:text-violet-300" />
+              <Mail className="h-4 w-4 shrink-0 text-[#4285F4] dark:text-[#60a5fa]" />
               hello@tecsolvr.com
             </p>
           </div>
@@ -550,7 +550,7 @@ export function Footer() {
 
         <div>
           <h4 className="text-lg font-semibold text-slate-900 dark:text-white">Services</h4>
-          <ul className="mt-4 space-y-2.5 text-sm text-slate-600 dark:text-white">
+          <ul className="mt-4 space-y-2.5 text-sm text-slate-600 dark:text-slate-300">
             {[
               'Google Ads Management',
               'Custom Software Development',
@@ -559,7 +559,7 @@ export function Footer() {
               'SEO & Analytics',
             ].map((s) => (
               <li key={s}>
-                <a href="#services" className="transition-colors hover:text-violet-700 dark:hover:text-violet-300">
+                <a href="#services" className="transition-colors hover:text-[#4285F4] dark:hover:text-[#60a5fa]">
                   {s}
                 </a>
               </li>
@@ -569,7 +569,7 @@ export function Footer() {
       </div>
 
       <div className="border-t border-violet-200/80 py-6 text-center dark:border-violet-900/50">
-        <p className="text-xs text-slate-500 dark:text-white">
+        <p className="text-xs text-slate-500 dark:text-slate-400">
           Copyright © 2026 TecSolvr. All Rights Reserved.
         </p>
       </div>
